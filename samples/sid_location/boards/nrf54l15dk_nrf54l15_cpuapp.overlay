@@ -13,13 +13,4 @@
 	};
 };
 
-/* SPI NOR flash is not used */
-&spi00 {
-	status = "disabled";
-};
-
-&mx25r64 {
-	status = "disabled";
-};
-
 #include <nrf54l15_cpuapp_partitions.dtsi>
