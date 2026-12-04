@@ -11,4 +11,9 @@ This page describes Amazon Sidewalk Add-On v2.0.99 changes compared with v2.0.0.
 
 For known issues, see the `known issues page on the main branch`_.
 
-Currently there are no new changes.
+Changelog
+*********
+
+* Added:
+
+  * :ref:`sidewalk_location` sample for periodic and on-demand device location.
