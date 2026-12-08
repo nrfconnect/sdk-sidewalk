@@ -15,6 +15,17 @@ This page demonstrates the compatibility between the nRF Connect SDK and Sidewal
      - Supported platforms
      - The Amazon Sidewalk Protocol Implementation Conformance Statement (PICS)
      - Amazon qualification status
+   * - main
+     - v3.4.1
+     - v2.0.0.75
+     - * `nRF52840 <nrf52840 Product Page_>`_
+       * `nRF54L15 <nRF54L15 Product Page_>`_
+       * `nRF54L10 <nRF54L10 Product Page_>`_
+       * `nRF54LV10A <nRF54LV10A Product Page_>`_
+       * `nRF54LM20A <nRF54LM20A Product Page_>`_
+       * `nRF54LM20B <nRF54LM20B Product Page_>`_
+     - --
+     - --
    * - v2.0.0
      - v3.4.1
      - v2.0.0.60
