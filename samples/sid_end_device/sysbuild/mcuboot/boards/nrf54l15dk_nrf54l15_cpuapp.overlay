@@ -15,6 +15,15 @@
 	status = "disabled";
 };
 
+/* SPI buses enabled by the radio shields are used only by the application */
+&spi22 {
+	status = "disabled";
+};
+
+&spi30 {
+	status = "disabled";
+};
+
 /* Secondary slot is in internal RRAM - disable external flash for MCUboot */
 &mx25r64 {
 	status = "disabled";
