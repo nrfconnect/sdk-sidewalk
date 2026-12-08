@@ -20,14 +20,14 @@
 		boot_partition: partition@0 {
 			compatible = "zephyr,mapped-partition";
 			label = "mcuboot";
-			reg = <0x0 0xc000>;
+			reg = <0x0 0x7000>;
 		};
 
-		tfm_storage_partition: partition@c000 {
+		tfm_storage_partition: partition@7000 {
 			compatible = "zephyr,mapped-partition";
 			label = "tfm-storage";
-			reg = <0xc000 DT_SIZE_K(32)>;
-			ranges = <0x0 0xc000 DT_SIZE_K(32)>;
+			reg = <0x7000 DT_SIZE_K(32)>;
+			ranges = <0x0 0x7000 DT_SIZE_K(32)>;
 			#address-cells = <1>;
 			#size-cells = <1>;
 
@@ -50,11 +50,11 @@
 			};
 		};
 
-		slot0_partition: partition@14000 {
+		slot0_partition: partition@f000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-0";
-			reg = <0x14000 0xb3000>;
-			ranges = <0x0 0x14000 0xb3000>;
+			reg = <0xf000 0xb5000>;
+			ranges = <0x0 0xf000 0xb5000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
 
@@ -67,34 +67,34 @@
 			slot0_ns_partition: partition@20000 {
 				compatible = "zephyr,mapped-partition";
 				label = "image-0-nonsecure";
-				reg = <0x20000 0x93000>;
+				reg = <0x20000 0x95000>;
 			};
 		};
 
-		slot1_partition: partition@c7000 {
+		slot1_partition: partition@c4000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-1";
-			reg = <0xc7000 0xb3000>;
+			reg = <0xc4000 0xb5000>;
 		};
 
-		nonsecure_storage: partition@17a000 {
+		nonsecure_storage: partition@179000 {
 			compatible = "zephyr,mapped-partition";
 			label = "nonsecure-storage";
-			reg = <0x17a000 DT_SIZE_K(12)>;
-			ranges = <0x0 0x17a000 DT_SIZE_K(12)>;
+			reg = <0x179000 DT_SIZE_K(16)>;
+			ranges = <0x0 0x179000 DT_SIZE_K(16)>;
 			#address-cells = <1>;
 			#size-cells = <1>;
 
 			storage_partition: partition@0 {
 				compatible = "zephyr,mapped-partition";
 				label = "storage";
-				reg = <0x0 DT_SIZE_K(8)>;
+				reg = <0x0 DT_SIZE_K(12)>;
 			};
 
-			mfg_storage: partition@2000 {
+			mfg_storage: partition@3000 {
 				compatible = "zephyr,mapped-partition";
 				label = "mfg_storage";
-				reg = <0x2000 DT_SIZE_K(4)>;
+				reg = <0x3000 DT_SIZE_K(4)>;
 			};
 		};
 	};
