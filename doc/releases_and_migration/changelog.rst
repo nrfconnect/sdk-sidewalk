@@ -42,18 +42,14 @@ The following list covers add-on-specific changes.
     * MCUboot uses the application board overlay, so both images use the same flash partitions.
 
   * MCUboot in the :ref:`sidewalk_end_device` sample on the nRF54L15, nRF54LM20, and nRF54LV10 SoCs to protect itself with the ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX`` Kconfig option instead of ``CONFIG_FPROTECT``.
-    Before booting the application, MCUboot locks its own partition against reads, writes, and execution until the next reset.
-    On the nRF54L10 SoC, MCUboot with the external flash driver is too large for the region that this option can lock, so it keeps using ``CONFIG_FPROTECT``, as on the nRF52840 SoC.
-    See :ref:`bootloader_configuration`.
+    On the nRF54L10 SoC, MCUboot keeps using ``CONFIG_FPROTECT``, because its external flash driver makes it too large for the region that this option can lock.
+    For details, see :ref:`bootloader_configuration`.
   * The flash layout of the :ref:`sidewalk_end_device` sample for the ``nrf54l15dk/nrf54l15/cpuapp`` and ``nrf54l15dk/nrf54l15/cpuapp/ns`` board targets.
     The MCUboot partition shrinks from 48 KB to 28 KB to fit the 31 KB region that MCUboot can lock on the nRF54L15 SoC.
     Both image slots grow by 8 KB, to 740 KB, and the ``storage`` partition grows from 8 KB to 12 KB.
     For ``nrf54l15dk/nrf54l15/cpuapp/ns``, the TF-M storage and both image slots move 20 KB down, and the image slots grow to 724 KB.
     The ``mfg_storage`` partition stays at the same address.
-
-    .. note::
-       Devices programmed with the previous layout cannot be updated to the new one using DFU.
-       To keep updating such devices, keep the previous partition layout in your application and protect MCUboot with ``CONFIG_FPROTECT``, as its 48 KB partition is too large for ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX``.
+    For the impact on devices programmed with the previous layout, see :ref:`sidewalk_changelog_migration_notes`.
 
 * Fixed:
 
@@ -85,3 +81,13 @@ The following list covers changes in Sidewalk library v2.0.0.75 compared with v2
   * Devices staying in the connecting state in the Europe region.
   * Multi-region firmware using the North America transmit power settings instead of the settings of the selected region.
     If you ship multi-region firmware outside North America, verify that the transmit power still matches your certification results in each region.
+
+.. _sidewalk_changelog_migration_notes:
+
+Migration notes
+***************
+
+The following list covers changes that can require action when you migrate from v2.0.0.
+
+* Devices programmed with the previous nRF54L15 flash layout of the :ref:`sidewalk_end_device` sample cannot be updated to the new layout using DFU.
+  To keep updating such devices, keep the previous partition layout in your application and protect MCUboot with the ``CONFIG_FPROTECT`` Kconfig option, as the previous 48 KB MCUboot partition does not fit the region that ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX`` can lock.
