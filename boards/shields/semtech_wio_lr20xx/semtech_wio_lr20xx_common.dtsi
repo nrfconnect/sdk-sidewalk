@@ -46,9 +46,8 @@
 
 		lf-clk = <LR20XX_LFCLK_RC>;
 
-		/* Non-TCXO variant: external XTAL for the HF reference. tcxo-voltage
-		 * is ignored when tcxo-wakeup-time = 0. */
-		tcxo-voltage = <0>;
+		/* Non-TCXO variant: external XTAL for the HF reference.
+		 * tcxo-voltage is optional and unused in this mode. */
 		tcxo-wakeup-time = <0>;
 	};
 };

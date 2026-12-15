@@ -7,25 +7,20 @@
 # (location) is not linked.
 #
 
-# Vendored lr20xx_driver sources (all 20; --gc-sections drops unused
-# modulations like flrc/ook/oqpsk/wi_sun/wm_bus/z_wave/bluetooth_le/bpsk/lr_fhss/rttof).
+# Vendored lr20xx_driver sources used by the Sidewalk PAL. The RAL references
+# the LoRa, FSK, FLRC and LR-FHSS modulations plus the ranging module, so only
+# the unused modulation drivers (BLE, BPSK, OOK, OQPSK, Wi-SUN, WM-Bus,
+# Z-Wave) are left out. --gc-sections drops the remaining unused code.
 set(LR20XX_DRIVER_SOURCES
 	semtech/src/lr20xx_driver_version.c
 	semtech/src/lr20xx_patch.c
 	semtech/src/lr20xx_pram_load.c
-	semtech/src/lr20xx_radio_bluetooth_le.c
-	semtech/src/lr20xx_radio_bpsk.c
 	semtech/src/lr20xx_radio_common.c
 	semtech/src/lr20xx_radio_fifo.c
 	semtech/src/lr20xx_radio_flrc.c
 	semtech/src/lr20xx_radio_fsk.c
 	semtech/src/lr20xx_radio_lora.c
 	semtech/src/lr20xx_radio_lr_fhss.c
-	semtech/src/lr20xx_radio_ook.c
-	semtech/src/lr20xx_radio_oqpsk_15_4.c
-	semtech/src/lr20xx_radio_wi_sun.c
-	semtech/src/lr20xx_radio_wm_bus.c
-	semtech/src/lr20xx_radio_z_wave.c
 	semtech/src/lr20xx_regmem.c
 	semtech/src/lr20xx_rttof.c
 	semtech/src/lr20xx_system.c

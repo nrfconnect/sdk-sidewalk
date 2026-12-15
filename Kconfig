@@ -39,7 +39,8 @@ config SIDEWALK_SUBGHZ_RADIO_LR1110
 	bool "Semtech LR1110"
 
 config SIDEWALK_SUBGHZ_RADIO_LR2021
-	bool "Semtech LR2021 (LoRa Plus)"
+	bool "Semtech LR2021 (LoRa Plus) [EXPERIMENTAL]"
+	select EXPERIMENTAL
 
 endchoice # SIDEWALK_SUBGHZ_RADIO
 

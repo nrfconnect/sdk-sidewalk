@@ -140,10 +140,10 @@ static radio_lr20xx_device_config_t radio_lr20xx_cfg = {
 			.voltage = DT_PROP_OR( LORA_DT, tcxo_voltage, LR20XX_SYSTEM_TCXO_CTRL_1_8V ),
 			.wakeup_time_ms = DT_PROP( LORA_DT, tcxo_wakeup_time ),
 		},
-		.lf_clck_cfg = { .lf_clk_cfg = DT_PROP_OR( LORA_DT, lf_clk, LR20XX_SYSTEM_LFCLK_RC ),
+		.lf_clck_cfg = { .lf_clk_cfg = DT_PROP( LORA_DT, lf_clk ),
 		                 .wait_32k_ready = false },
-		.reg_mode = DT_PROP_OR( LORA_DT, reg_mode, LR20XX_SYSTEM_REG_MODE_DCDC ),
-		.tx_power_offset_db = DT_PROP_OR( LORA_DT, tx_power_offset, 0 ),
+		.reg_mode = DT_PROP( LORA_DT, reg_mode ),
+		.tx_power_offset_db = DT_PROP( LORA_DT, tx_power_offset ),
 		.rx_boosted_cfg = LR20XX_RADIO_COMMON_RX_PATH_BOOST_MODE_NONE,
 		.pa_ramp_time = LR20XX_RADIO_COMMON_RAMP_48_US,
 		/* PA tables: LR2021 measured (usp_zephyr), LF @915MHz + HF @2.4GHz.
