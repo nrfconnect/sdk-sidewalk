@@ -49,7 +49,7 @@ The following list covers add-on-specific changes.
     Both image slots grow by 8 KB, to 740 KB, and the ``storage`` partition grows from 8 KB to 12 KB.
     For ``nrf54l15dk/nrf54l15/cpuapp/ns``, the TF-M storage and both image slots move 20 KB down, and the image slots grow to 724 KB.
     The ``mfg_storage`` partition stays at the same address.
-    For the impact on devices programmed with the previous layout, see :ref:`sidewalk_changelog_migration_notes`.
+    For the impact on devices programmed with the previous layout, see the :ref:`migration guide <migration_latest_nrf54l15_layout>`.
 
 * Fixed:
 
@@ -81,13 +81,3 @@ The following list covers changes in Sidewalk library v2.0.0.75 compared with v2
   * Devices staying in the connecting state in the Europe region.
   * Multi-region firmware using the North America transmit power settings instead of the settings of the selected region.
     If you ship multi-region firmware outside North America, verify that the transmit power still matches your certification results in each region.
-
-.. _sidewalk_changelog_migration_notes:
-
-Migration notes
-***************
-
-The following list covers changes that can require action when you migrate from v2.0.0.
-
-* Devices programmed with the previous nRF54L15 flash layout of the :ref:`sidewalk_end_device` sample cannot be updated to the new layout using DFU.
-  To keep updating such devices, keep the previous partition layout in your application and protect MCUboot with the ``CONFIG_FPROTECT`` Kconfig option, as the previous 48 KB MCUboot partition does not fit the region that ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX`` can lock.
