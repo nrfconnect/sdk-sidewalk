@@ -110,6 +110,8 @@ licenses:
   - sidewalk.*/subsys/semtech/lr20xx/CMakeLists\.txt$
   - sidewalk.*/boards/shields/seeed_wio_lr2021/.*$
   - sidewalk.*/boards/shields/semtech_wio_lr20xx/.*$
+  - sidewalk.*/samples/sid_end_device/boards/xiao_nrf54l15_.*\.(overlay|conf)$
+  - sidewalk.*/samples/sid_end_device/sysbuild/mcuboot/boards/xiao_nrf54l15_.*\.(overlay|conf)$
   - sidewalk.*/dts/bindings/lora_lbm/semtech,lr2021\.yaml$
   - sidewalk.*/include/zephyr/dt-bindings/lora_lbm/lr20xx\.h$
   search_license_txt: null
