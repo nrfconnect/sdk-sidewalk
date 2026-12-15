@@ -56,10 +56,9 @@ The following list covers changes in Sidewalk library v2.0.0.75 compared with v2
 
 * Updated:
 
-  * The Location Library and its documentation of the location levels (L1 to L6).
+  * The Location Library and its documentation of the location levels (L1 to L5).
     See :ref:`location_services`.
   * LoRa downlink behavior — Downlink acknowledgements are sent only for SF8 downlinks.
-  * Registration over Wire (ROW) — Amazon released a new version of ``sid-mfg-tool``, which fixes a device registration failure.
 
 * Fixed:
 
