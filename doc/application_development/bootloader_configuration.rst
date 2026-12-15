@@ -29,7 +29,7 @@ In both layouts, ensure the immutable bootloader is locked from modification by 
   For example, the :ref:`sidewalk_end_device` sample uses a 28 KB MCUboot partition on the nRF54L15 SoC.
 * Enable the ``CONFIG_FPROTECT`` Kconfig option in the bootloader configuration to self-lock the bootloader area at runtime.
   This option only blocks writes, so the application can still read and execute the bootloader.
-  Use it on the nRF52 Series platforms, or if the MCUboot partition is too large for the ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX`` option.
+  Use it on the nRF52 Series platforms, or if the MCUboot partition is too large for the ``CONFIG_NCS_MCUBOOT_DISABLE_SELF_RWX`` Kconfig option.
 * Use the ``UICR.BOOTCONF`` register to permanently lock the bootloader area on the supported nRF54L Series platforms.
 
 Application image signing
