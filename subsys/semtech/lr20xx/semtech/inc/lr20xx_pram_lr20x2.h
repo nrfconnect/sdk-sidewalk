@@ -1,4 +1,3 @@
-
 #ifndef LR20XX_PRAM_LR20X2_H
 #define LR20XX_PRAM_LR20X2_H
 #include <stdint.h>

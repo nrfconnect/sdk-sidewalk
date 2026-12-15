@@ -104,10 +104,12 @@ if(CONFIG_SIDEWALK_SUBGHZ_RADIO_LR1110)
 endif()
 
 if(CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2021)
-	target_compile_definitions(sidewalk_radio INTERFACE
-		LR20XX
-		REGION_US_915
-	)
+	target_compile_definitions(sidewalk_radio INTERFACE LR20XX)
+	if(CONFIG_SIDEWALK_SUBGHZ_REGION_EU868)
+		target_compile_definitions(sidewalk_radio INTERFACE REGION_EU_868)
+	else()
+		target_compile_definitions(sidewalk_radio INTERFACE REGION_US_915)
+	endif()
 	target_link_libraries(sidewalk_radio INTERFACE
 		"-Wl,--start-group"
 		sid_pal_radio_lr20xx_impl

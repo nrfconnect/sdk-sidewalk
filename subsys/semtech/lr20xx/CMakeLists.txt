@@ -59,8 +59,15 @@ target_compile_definitions(sid_pal_radio_lr20xx_impl PRIVATE
 	RTOS_ZEPHYR=1
 	LR20XX
 	LR2021
-	REGION_US_915
 )
+
+# The LR20xx PAL selects the regulatory region at runtime (sid_pal_radio_set_region),
+# but keep the compile-time region in sync with the SIDEWALK_SUBGHZ_REGION choice.
+if(CONFIG_SIDEWALK_SUBGHZ_REGION_EU868)
+	target_compile_definitions(sid_pal_radio_lr20xx_impl PRIVATE REGION_EU_868)
+else()
+	target_compile_definitions(sid_pal_radio_lr20xx_impl PRIVATE REGION_US_915)
+endif()
 
 target_link_libraries(sid_pal_radio_lr20xx_impl PUBLIC
 	semtech_radio_ifc

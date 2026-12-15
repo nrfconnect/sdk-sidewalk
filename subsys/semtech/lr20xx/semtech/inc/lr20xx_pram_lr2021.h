@@ -1,4 +1,3 @@
-
 #ifndef LR20XX_PRAM_LR2021_H
 #define LR20XX_PRAM_LR2021_H
 #include <stdint.h>
