@@ -61,6 +61,29 @@ If you build with a tree where the shield does not provide the default, select
 the radio explicitly with
 ``-DCONFIG_SIDEWALK_SUBGHZ_RADIO_LR2021=y``.
 
+.. note::
+   On nRF54L15-based boards, MCUboot is built with KMU-stored signature
+   verification keys by default
+   (``SB_CONFIG_MCUBOOT_SIGNATURE_USING_KMU=y``).
+   An SoC whose KMU has not been provisioned fails to boot with
+   ``ED25519 signature verification failed -136``.
+   Either provision the application signing key to the KMU before programming:
+
+   .. code-block:: console
+
+      west ncs-provision upload -k <signing-key>.pem --keyname UROT_PUBKEY -s nrf54l15
+
+   or, for development, build with the compiled-in key instead:
+
+   .. code-block:: console
+
+      west build -p -b xiao_nrf54l15/nrf54l15/cpuapp samples/sid_end_device -- -DSHIELD=semtech_wio_lr20xx -DSB_CONFIG_MCUBOOT_SIGNATURE_USING_KMU=n
+
+.. note::
+   The device also needs Sidewalk manufacturing data in the ``mfg_storage``
+   partition before it can register.
+   For the provisioning steps, see :ref:`setting_up_sidewalk_prototype`.
+
 License
 *******
 
