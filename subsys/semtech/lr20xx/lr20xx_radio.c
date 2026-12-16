@@ -26,6 +26,7 @@
 #include "ral.h"
 
 #include "sid_pal_radio_ifc.h"
+#include "sid_pal_delay_ifc.h"
 #include "sl_sidewalk_log_app.h"
 
 #include <zephyr/drivers/gpio.h>
@@ -609,15 +610,35 @@ int32_t sid_pal_radio_set_modem_mode( sid_pal_radio_modem_mode_t mode )
     return ral_to_radio_err( ral_set_pkt_type( &drv_ctx.ral, pt ) );
 }
 
-int32_t sid_pal_radio_is_channel_free( uint32_t freq, int16_t threshold, uint32_t delay_us, bool* is_channel_free )
+int32_t sid_pal_radio_is_channel_free( const struct sid_phy_multi_channel_data* scan_data, bool* is_channel_free )
 {
     LR20XX_PAL_TRACE( );
-    if( !is_channel_free ) return RADIO_ERROR_INVALID_PARAMS;
-    ral_set_rf_freq( &drv_ctx.ral, freq );
-    ral_set_rx( &drv_ctx.ral, delay_us / 1000 );
-    int16_t rssi_val = 0;
-    ral_get_rssi_inst( &drv_ctx.ral, &rssi_val );
-    *is_channel_free = ( rssi_val < threshold );
+    if( !scan_data || !is_channel_free || !scan_data->freq || scan_data->scan_num == 0 )
+    {
+        return RADIO_ERROR_INVALID_PARAMS;
+    }
+
+    *is_channel_free = true;
+    for( uint8_t idx = 0; idx < scan_data->scan_num; idx++ )
+    {
+        int16_t rssi_val = 0;
+        /* SetRfFrequency and the RX path update need STDBY, so re-enter RX for
+         * every sub-band. Continuous RX keeps the receiver active while the
+         * sense window elapses, so the RSSI read reflects the medium. */
+        ral_set_standby( &drv_ctx.ral, RAL_STANDBY_CFG_RC );
+        ral_set_rf_freq( &drv_ctx.ral, scan_data->freq[idx] );
+        ral_set_rx( &drv_ctx.ral, RAL_RX_TIMEOUT_CONTINUOUS_MODE );
+        if( scan_data->delay_us > 0 )
+        {
+            sid_pal_delay_us( scan_data->delay_us );
+        }
+        ral_get_rssi_inst( &drv_ctx.ral, &rssi_val );
+        if( rssi_val > scan_data->threshold )
+        {
+            *is_channel_free = false;
+            break;
+        }
+    }
     ral_set_standby( &drv_ctx.ral, RAL_STANDBY_CFG_RC );
     return RADIO_ERROR_NONE;
 }

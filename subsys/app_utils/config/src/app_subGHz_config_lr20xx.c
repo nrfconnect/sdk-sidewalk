@@ -50,8 +50,8 @@ static const radio_lr20xx_regional_param_t radio_lr20xx_regional_param[] = {
 		.param_region = RADIO_REGION_NA,
 		.max_tx_power = { RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA,
 				  RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA,
-				  RADIO_MAX_TX_POWER_NA },
-		.cca_level_adjust = { 0, 0, 0, 0, 0, 0, 0 },
+				  RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA, RADIO_MAX_TX_POWER_NA },
+		.cca_level_adjust = { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 		.ant_dbi = RADIO_ANT_GAIN( 2.15 ),
 	},
 #endif
@@ -60,8 +60,8 @@ static const radio_lr20xx_regional_param_t radio_lr20xx_regional_param[] = {
 		.param_region = RADIO_REGION_EU,
 		.max_tx_power = { RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU,
 				  RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU,
-				  RADIO_MAX_TX_POWER_EU },
-		.cca_level_adjust = { 0, 0, 0, 0, 0, 0, 0 },
+				  RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU, RADIO_MAX_TX_POWER_EU },
+		.cca_level_adjust = { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 		.ant_dbi = RADIO_ANT_GAIN( 2.15 ),
 	},
 #endif
