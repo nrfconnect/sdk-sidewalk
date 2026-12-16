@@ -21,6 +21,8 @@ ignore_license_in_files:
 - utils/nanopb/include.*
 - sidewalk.*/subsys/semtech/lbm_port/config/app_subghz_config.h
 - sidewalk.*/subsys/semtech/smtc_lbm/.*CMakeLists.txt$
+# Generated LR20xx patch RAM data, no license header upstream.
+- sidewalk.*/subsys/semtech/lr20xx/semtech/inc/lr20xx_pram_lr[0-9]+[a-z0-9]*\.h$
 
 license_header_size: 30
 
@@ -100,6 +102,21 @@ licenses:
   - THESE MATERIALS ARE PROVIDED ON AN AS IS BASIS.
   spdx: null
 
+# Seeed-authored Sidewalk files for the LR2021 support. Must be evaluated before
+# the Amazon app_utils/subsys path rules and the Semtech shield/binding paths.
+- copyright_regexp: Copyright \(c\) 2026 Seeed Technology Co\., Ltd\.
+  file_regexp:
+  - sidewalk.*/subsys/app_utils/config/src/app_subGHz_config_lr20xx\.c$
+  - sidewalk.*/subsys/semtech/lr20xx/CMakeLists\.txt$
+  - sidewalk.*/boards/shields/seeed_wio_lr2021/.*$
+  - sidewalk.*/boards/shields/semtech_wio_lr20xx/.*$
+  - sidewalk.*/samples/sid_end_device/boards/xiao_nrf54l15_.*\.(overlay|conf)$
+  - sidewalk.*/samples/sid_end_device/sysbuild/mcuboot/boards/xiao_nrf54l15_.*\.(overlay|conf)$
+  - sidewalk.*/dts/bindings/lora_lbm/semtech,lr2021\.yaml$
+  - sidewalk.*/include/zephyr/dt-bindings/lora_lbm/lr20xx\.h$
+  search_license_txt: null
+  spdx: LicenseRef-Nordic-5-Clause
+
 - copyright_regexp: Copyright( \(c\) |\s+)(\d{4}|\d{4}-\d{4})\s+Amazon\.com, Inc\.
   file_regexp:
   - sidewalk.*/subsys/sal/common/ace(/.*)+(c|h)$
@@ -152,6 +169,9 @@ licenses:
   - sidewalk.*/subsys/semtech/lr11xx/.*\.(c|h)$
   - sidewalk.*/subsys/semtech/lr11xx/.*\.h$
   - sidewalk.*/subsys/semtech/lr11xx/semtech/CMakeLists.txt$
+  - sidewalk.*/subsys/semtech/lr20xx/semtech/.*\.(c|h)$
+  - sidewalk.*/subsys/semtech/lr20xx/ral/.*\.(c|h)$
+  - sidewalk.*/subsys/semtech/lr20xx/lr20xx_hal_context\.h$
   - sidewalk.*/subsys/semtech/smtc_lbm/.*\.(c|h)$
   - sidewalk.*/subsys/semtech/lbm_port/RALBSP/smtc_board_ralf.h$
   - sidewalk.*/subsys/semtech/sx126x/include/semtech/sx126x.*\.h$
@@ -160,6 +180,17 @@ licenses:
   search_license_txt:
   - Redistribution and use in source and binary forms
   spdx: null
+
+# usp_zephyr-derived LR20xx PAL files (Semtech/Amazon copyright, Sidewalk-licensed).
+- copyright_regexp: Copyright( \(c\) |\s+)(\d{4}|\d{4}-\d{4})\s+Amazon\.com, Inc\.
+  file_regexp:
+  - sidewalk.*/subsys/semtech/lr20xx/halo_lr20xx_radio\.h$
+  - sidewalk.*/subsys/semtech/lr20xx/lr20xx_config\.h$
+  - sidewalk.*/subsys/semtech/lr20xx/lr20xx_hal\.c$
+  - sidewalk.*/subsys/semtech/lr20xx/lr20xx_radio\.c$
+  - sidewalk.*/subsys/semtech/lr20xx/lr20xx_ral_bsp\.c$
+  search_license_txt: null
+  spdx: LicenseRef-Nordic-5-Clause
 
 - copyright_regexp: Copyright \(c\) \d{4} Semtech Corporation
   file_regexp:

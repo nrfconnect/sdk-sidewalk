@@ -1,0 +1,11 @@
+/*
+ * Copyright (c) 2026 Seeed Technology Co., Ltd.
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+/* Sidewalk partition layout (MCUboot slots, storage, MFG page) for the
+ * nRF54L15 RRAM. The XIAO nRF54L15 has a single LED, so the DK state-notifier
+ * aliases (led0..led3) are not included; see the board .conf. */
+
+#include <nrf54l15_cpuapp_partitions.dtsi>

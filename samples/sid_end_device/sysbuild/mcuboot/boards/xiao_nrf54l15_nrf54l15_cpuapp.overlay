@@ -1,0 +1,14 @@
+/*
+ * Copyright (c) 2026 Seeed Technology Co., Ltd.
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+#include "../../../boards/xiao_nrf54l15_nrf54l15_cpuapp.overlay"
+#include <mcuboot_boot_partition.dtsi>
+
+/* The application overlay enables the XIAO SPI bus for the LR2021 shield.
+ * MCUboot does not use it. */
+&spi00 {
+	status = "disabled";
+};

@@ -30,6 +30,7 @@ The following radio shields are supported:
 
 * Semtech SX1262 - For LoRa and FSK applications
 * Semtech LR1110 - For LoRa, FSK, and location services (Wi-Fi and GNSS scanning)
+* Semtech LR2021 - For LoRa and FSK applications (experimental, no location services)
 * nRF Sidewalk EB - Nordic Semiconductor expansion board with LR1110 for the nRF54L15 DK and nRF54LM20 DK
 
 Semtech SX1262
@@ -219,6 +220,30 @@ The version is reported in Sidewalk logs during sub-GHz radio initialization:
       <inf> sidewalk: LR11xx: VER HW 0x22 FW 0x0401 type 1
 
 If you need to update the LR1110 firmware, see :ref:`lr11xx_firmware_update`.
+
+Semtech LR2021
+==============
+
+The Semtech LR2021 (LoRa Plus) transceiver is supported through two XIAO
+form-factor shields:
+
+* Seeed Wio LR2021 - uses a 1.8 V TCXO with a 2 ms stabilization time.
+* Semtech Wio LR20xx - uses an external XTAL as the HF clock reference.
+
+The LR2021 supports LoRa and FSK modulation.
+It does not provide GNSS or Wi-Fi scanning.
+
+.. note::
+   LR2021 support is experimental.
+
+Set the ``-DSHIELD=seeed_wio_lr2021`` or ``-DSHIELD=semtech_wio_lr20xx``
+option when building Sidewalk samples on a board that provides the XIAO
+connector.
+The shield selects the ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2021`` option
+automatically.
+
+For the pin assignment, clock source, and usage requirements, refer to the
+shield documentation in the repository.
 
 .. _setting_up_sidewalk_gateway:
 
