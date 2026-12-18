@@ -235,7 +235,7 @@ int nordic_dfu_ble_start(void)
 	int ret = create_ble_id();
 	if (ret < 0) {
 		LOG_ERR("Failed to create BLE ID errno %d %s", ret, strerror(ret));
-		return err;
+		return ret;
 	}
 
 	adv_params.id = BT_ID_SMP_DFU;
