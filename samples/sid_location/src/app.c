@@ -64,20 +64,32 @@ struct app_ctx {
 static struct app_ctx app;
 static const struct smf_state app_states[];
 
-static void app_msg_post(const struct app_msg *msg)
+static int app_msg_post(const struct app_msg *msg)
 {
-	if (k_msgq_put(&app_msgq, msg, K_NO_WAIT)) {
+	int err = k_msgq_put(&app_msgq, msg, K_NO_WAIT);
+
+	if (err) {
 		LOG_WRN("Event %d dropped, queue full", msg->event);
 	}
+	return err;
 }
 
-static void app_event_post(enum app_event event)
+static int app_event_post(enum app_event event)
 {
 	struct app_msg msg = {
 		.event = event,
 	};
 
-	app_msg_post(&msg);
+	return app_msg_post(&msg);
+}
+
+static atomic_t sid_process_pending;
+
+static void on_sidewalk_process(void)
+{
+	if (!atomic_set(&sid_process_pending, 1) && app_event_post(APP_EVENT_SID_PROCESS)) {
+		atomic_clear(&sid_process_pending);
+	}
 }
 
 static void cycle_timer_cb(struct k_timer *timer)
@@ -185,11 +197,6 @@ static int ui_init(void)
 	(void)button_set_action(DK_BTN4, on_button, APP_EVENT_BUTTON_GNSS);
 
 	return buttons_init();
-}
-
-static void on_sidewalk_process(void)
-{
-	app_event_post(APP_EVENT_SID_PROCESS);
 }
 
 static void on_sidewalk_status(const struct sid_status *status)
@@ -506,6 +513,7 @@ static void sidewalk_thread_entry(void *p1, void *p2, void *p3)
 		k_msgq_get(&app_msgq, &app.msg, K_FOREVER);
 
 		if (app.msg.event == APP_EVENT_SID_PROCESS) {
+			atomic_clear(&sid_process_pending);
 			sidewalk_process();
 			continue;
 		}
