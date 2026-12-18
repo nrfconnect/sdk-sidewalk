@@ -217,7 +217,7 @@ Location service is supported in Sidewalk libraries in the following range:
 * Sidewalk Sub-GHz library (LoRa and FSK) supports all location methods.
   The FSK gateway location and LoRa multilateration methods work with both the SX1262 and LR1110 radios.
   However to build with radio and pal componets for WiFi and GNSS scanning, ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR1110`` must be enabled.
-  This config is enabled automatically when sample is build with ``semtech_lr11xxmb1xxs`` shield.
+  This config is enabled automatically when sample is build with the ``semtech_lr1110mb1xxs`` or ``nrf_sidewalk_eb`` shield.
   Alternatively, the Wi-Fi scanning alone can be provided by an nRF70 Series companion IC, as described in :ref:`location_services_wifi_nrf70`.
 
 * Sidewalk Bluetooth LE only library supports the network location method over Bluetooth LE, and the Wi-Fi location method when an nRF70 Series companion IC is used.
