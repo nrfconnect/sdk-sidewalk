@@ -216,6 +216,12 @@ static void pending_adv_start(struct k_work *work)
 	printk("SMP service advertising restarted\n");
 }
 
+static void adv_delete(void)
+{
+	(void)bt_le_ext_adv_delete(adv);
+	adv = NULL;
+}
+
 int nordic_dfu_ble_start(void)
 {
 	LOG_INF("Entering into DFU mode");
@@ -230,12 +236,10 @@ int nordic_dfu_ble_start(void)
 		return err;
 	}
 
-	bt_conn_cb_register(&conn_callbacks);
-	mgmt_callback_register(&dfu_mode_mgmt_cb);
 	int ret = create_ble_id();
 	if (ret < 0) {
 		LOG_ERR("Failed to create BLE ID errno %d %s", ret, strerror(ret));
-		return err;
+		return ret;
 	}
 
 	adv_params.id = BT_ID_SMP_DFU;
@@ -247,11 +251,19 @@ int nordic_dfu_ble_start(void)
 	err = bt_le_ext_adv_set_data(adv, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
 	if (err) {
 		LOG_ERR("Bluetooth advertising data set failed (err %d %s)", err, strerror(err));
+		adv_delete();
 		return err;
 	}
+
+	bt_conn_cb_register(&conn_callbacks);
+	mgmt_callback_register(&dfu_mode_mgmt_cb);
+
 	err = bt_le_ext_adv_start(adv, &ext_adv_param);
 	if (err) {
 		LOG_ERR("Bluetooth advertising start failed (err %d %s)", err, strerror(err));
+		bt_conn_cb_unregister(&conn_callbacks);
+		mgmt_callback_unregister(&dfu_mode_mgmt_cb);
+		adv_delete();
 		return err;
 	}
 
