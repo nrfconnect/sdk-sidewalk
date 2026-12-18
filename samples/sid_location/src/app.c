@@ -321,10 +321,6 @@ static void dfu_start(void)
 		(void)sidewalk_start();
 		return;
 	}
-	app.run_pending = false;
-	k_timer_stop(&ble_timer);
-	k_timer_stop(&cycle_timer);
-	(void)k_work_reschedule(&dfu_check_work, K_SECONDS(1));
 	smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_DFU]);
 }
 
@@ -349,8 +345,13 @@ static enum smf_state_result connecting_run(void *o)
 	}
 
 	smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
-	cycle_restart();
 	return SMF_EVENT_HANDLED;
+}
+
+static void idle_entry(void *o)
+{
+	ARG_UNUSED(o);
+	cycle_restart();
 }
 
 static enum smf_state_result idle_run(void *o)
@@ -394,6 +395,14 @@ static enum smf_state_result idle_run(void *o)
 	}
 
 	return SMF_EVENT_HANDLED;
+}
+
+static void idle_exit(void *o)
+{
+	ARG_UNUSED(o);
+	app.run_pending = false;
+	k_timer_stop(&ble_timer);
+	k_timer_stop(&cycle_timer);
 }
 
 static void locating_entry(void *o)
@@ -445,7 +454,12 @@ static void locating_exit(void *o)
 {
 	ARG_UNUSED(o);
 	k_timer_stop(&location_timer);
-	cycle_restart();
+}
+
+static void dfu_entry(void *o)
+{
+	ARG_UNUSED(o);
+	(void)k_work_reschedule(&dfu_check_work, K_SECONDS(1));
 }
 
 static enum smf_state_result dfu_run(void *o)
@@ -483,10 +497,10 @@ static void dfu_exit(void *o)
 
 static const struct smf_state app_states[] = {
 	[APP_STATE_CONNECTING] = SMF_CREATE_STATE(NULL, connecting_run, NULL, NULL, NULL),
-	[APP_STATE_IDLE] = SMF_CREATE_STATE(NULL, idle_run, NULL, NULL, NULL),
+	[APP_STATE_IDLE] = SMF_CREATE_STATE(idle_entry, idle_run, idle_exit, NULL, NULL),
 	[APP_STATE_LOCATING] =
 		SMF_CREATE_STATE(locating_entry, locating_run, locating_exit, NULL, NULL),
-	[APP_STATE_DFU] = SMF_CREATE_STATE(NULL, dfu_run, dfu_exit, NULL, NULL),
+	[APP_STATE_DFU] = SMF_CREATE_STATE(dfu_entry, dfu_run, dfu_exit, NULL, NULL),
 };
 
 static void sidewalk_thread_entry(void *p1, void *p2, void *p3)
