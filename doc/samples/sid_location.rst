@@ -144,7 +144,36 @@ In the DFU state, the LEDs flash, and change the pattern when the upload starts.
 
 .. tabs::
 
-   .. group-tab:: nRF52 and nRF54 DKs
+   .. group-tab:: nRF52 DKs
+
+      Button 1 (short press):
+         Starts an automatic location run.
+
+      Button 1 (long press):
+         Starts or stops the DFU state.
+
+      Button 2 (short press):
+         Sends a message with location resolution.
+
+      Button 3 (short press):
+         Starts a Wi-Fi location run (L3), with the LR1110 only.
+
+      Button 4 (short press):
+         Starts a GNSS location run (L4), with the LR1110 only.
+
+      LED 1:
+         Blinks when the position or the message is sent with Bluetooth LE.
+
+      LED 2:
+         Blinks when the position is sent with Wi-Fi.
+
+      LED 3:
+         Blinks when the position is sent with GNSS.
+
+      LED 4:
+         Blinks when a location run or a message fails.
+
+   .. group-tab:: nRF54 DKs
 
       Button 0 (short press):
          Starts an automatic location run.
