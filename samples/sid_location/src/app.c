@@ -21,6 +21,7 @@ enum app_event {
 	APP_EVENT_SID_STATUS,
 	APP_EVENT_CYCLE,
 	APP_EVENT_BLE_TIMEOUT,
+	APP_EVENT_LOCATION_TIMEOUT,
 	APP_EVENT_DFU_END,
 	APP_EVENT_BUTTON_AUTO,
 	APP_EVENT_BUTTON_MSG,
@@ -97,6 +98,16 @@ static void ble_timer_cb(struct k_timer *timer)
 }
 
 static K_TIMER_DEFINE(ble_timer, ble_timer_cb, NULL);
+
+#define LOCATION_RUN_TIMEOUT_S 300
+
+static void location_timer_cb(struct k_timer *timer)
+{
+	ARG_UNUSED(timer);
+	app_event_post(APP_EVENT_LOCATION_TIMEOUT);
+}
+
+static K_TIMER_DEFINE(location_timer, location_timer_cb, NULL);
 
 static void dfu_check(struct k_work *work)
 {
@@ -376,6 +387,12 @@ static enum smf_state_result idle_run(void *o)
 	return SMF_EVENT_HANDLED;
 }
 
+static void locating_entry(void *o)
+{
+	ARG_UNUSED(o);
+	k_timer_start(&location_timer, K_SECONDS(LOCATION_RUN_TIMEOUT_S), K_NO_WAIT);
+}
+
 static enum smf_state_result locating_run(void *o)
 {
 	ARG_UNUSED(o);
@@ -402,6 +419,11 @@ static enum smf_state_result locating_run(void *o)
 							  APP_LED_ERROR);
 		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
 		break;
+	case APP_EVENT_LOCATION_TIMEOUT:
+		LOG_WRN("No location result in %d s", LOCATION_RUN_TIMEOUT_S);
+		led_blink(APP_LED_ERROR);
+		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
+		break;
 	default:
 		break;
 	}
@@ -412,6 +434,7 @@ static enum smf_state_result locating_run(void *o)
 static void locating_exit(void *o)
 {
 	ARG_UNUSED(o);
+	k_timer_stop(&location_timer);
 	cycle_restart();
 }
 
@@ -451,7 +474,8 @@ static void dfu_exit(void *o)
 static const struct smf_state app_states[] = {
 	[APP_STATE_CONNECTING] = SMF_CREATE_STATE(NULL, connecting_run, NULL, NULL, NULL),
 	[APP_STATE_IDLE] = SMF_CREATE_STATE(NULL, idle_run, NULL, NULL, NULL),
-	[APP_STATE_LOCATING] = SMF_CREATE_STATE(NULL, locating_run, locating_exit, NULL, NULL),
+	[APP_STATE_LOCATING] =
+		SMF_CREATE_STATE(locating_entry, locating_run, locating_exit, NULL, NULL),
 	[APP_STATE_DFU] = SMF_CREATE_STATE(NULL, dfu_run, dfu_exit, NULL, NULL),
 };
 
