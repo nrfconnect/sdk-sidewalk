@@ -12,7 +12,9 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/logging/log_ctrl.h>
 #include <zephyr/smf.h>
+#include <zephyr/sys/reboot.h>
 
 LOG_MODULE_REGISTER(sid_location_app, CONFIG_SIDEWALK_LOG_LEVEL);
 
@@ -420,9 +422,10 @@ static enum smf_state_result locating_run(void *o)
 		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
 		break;
 	case APP_EVENT_LOCATION_TIMEOUT:
-		LOG_WRN("No location result in %d s", LOCATION_RUN_TIMEOUT_S);
-		led_blink(APP_LED_ERROR);
-		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
+		/* The LR11xx scan cannot be cancelled, so only a reboot frees the radio */
+		LOG_ERR("No location result in %d s, rebooting", LOCATION_RUN_TIMEOUT_S);
+		LOG_PANIC();
+		sys_reboot(SYS_REBOOT_COLD);
 		break;
 	default:
 		break;

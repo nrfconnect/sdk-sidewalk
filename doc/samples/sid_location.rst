@@ -81,7 +81,7 @@ The first run starts when the gateway reports location support, or one interval 
 
 An L1 run needs the Bluetooth LE link.
 If the link is down, the application requests a connection and starts the run when the link is up, or after 30 seconds.
-If a run does not end within 5 minutes, the application reports an error and waits for the next run.
+If a run does not end within 5 minutes, the application reboots the device.
 
 The Wi-Fi and GNSS buttons start a run with only that level, see `User Interface`_.
 
