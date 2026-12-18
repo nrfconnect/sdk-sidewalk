@@ -312,6 +312,11 @@ static enum smf_state_result connecting_run(void *o)
 {
 	ARG_UNUSED(o);
 
+	if (app.msg.event == APP_EVENT_BUTTON_DFU) {
+		dfu_start();
+		return SMF_EVENT_HANDLED;
+	}
+
 	if (app.msg.event != APP_EVENT_SID_STATUS || app.status.state != SID_STATE_READY ||
 	    app.status.detail.registration_status != SID_STATUS_REGISTERED ||
 	    app.status.detail.time_sync_status != SID_STATUS_TIME_SYNCED) {
@@ -419,10 +424,10 @@ static enum smf_state_result dfu_run(void *o)
 		if (nordic_dfu_is_in_dfu()) {
 			(void)nordic_dfu_ble_stop();
 		}
-		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
+		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_CONNECTING]);
 		break;
 	case APP_EVENT_DFU_END:
-		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_IDLE]);
+		smf_set_state(SMF_CTX(&app), &app_states[APP_STATE_CONNECTING]);
 		break;
 	default:
 		break;
@@ -441,7 +446,6 @@ static void dfu_exit(void *o)
 	if (sidewalk_start()) {
 		led_blink(APP_LED_ERROR);
 	}
-	cycle_restart();
 }
 
 static const struct smf_state app_states[] = {

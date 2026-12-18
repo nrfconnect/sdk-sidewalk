@@ -95,7 +95,7 @@ Device Firmware Update
 
 A long press (2 seconds) of the DFU button stops Sidewalk and starts the :doc:`Zephyr SMP server <zephyr:services/device_mgmt/ota>` over Bluetooth LE, advertising as ``Nordic``.
 The DFU state ends with another long press, or when no upload starts within 5 minutes.
-Then, Sidewalk starts again.
+Then, Sidewalk starts again, and the location runs resume after the registration and time sync.
 
 Source file setup
 *****************
