@@ -31,6 +31,7 @@ The following radio shields are supported:
 * Semtech SX1262 - For LoRa and FSK applications
 * Semtech LR1110 - For LoRa, FSK, and location services (Wi-Fi and GNSS scanning)
 * nRF Sidewalk EB - Nordic Semiconductor expansion board with LR1110 for the nRF54L15 DK and nRF54LM20 DK
+* Semtech LR2021 and LR2012 - For LoRa and FSK applications (experimental, see :ref:`setting_up_hardware_lr20xx`)
 
 Semtech SX1262
 ==============
@@ -219,6 +220,69 @@ The version is reported in Sidewalk logs during sub-GHz radio initialization:
       <inf> sidewalk: LR11xx: VER HW 0x22 FW 0x0401 type 1
 
 If you need to update the LR1110 firmware, see :ref:`lr11xx_firmware_update`.
+
+.. _setting_up_hardware_lr20xx:
+
+Semtech LR2021 and LR2012 (experimental)
+========================================
+
+.. note::
+   The support for the Semtech LR20xx family is :ref:`experimental <nrf:software_maturity>`.
+
+The Semtech LR2021 and LR2012 are LoRa Plus transceivers of the Semtech LR20xx family.
+The LR2021 supports the sub-GHz and 2.4 GHz bands, and the LR2012 supports the sub-GHz band only.
+Sidewalk uses only the sub-GHz band of these radios for LoRa and FSK.
+Both radios use the same platform abstraction layer, and differ only in the board description (power amplifier table, DIO routing, and clock configuration).
+
+The following evaluation boards are supported on the nRF54L15 DK, through the ``simple_arduino_adapter`` shield:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Radio board
+     - Shield name
+     - Kconfig option (selected by the shield)
+   * - Semtech LR2021MB1LDZCS Arduino shield (868/915 MHz, XTAL, switchless)
+     - ``semtech_lr2021mb1xxs``
+     - ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2021``
+   * - Semtech LR2012RF1XDS1 RF board (LR2012 evaluation kit, 868/915 MHz, XTAL, switchless)
+     - ``semtech_lr2012rf1xds1``
+     - ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2012``
+
+For example, to build the :ref:`variant_sidewalk_dut` variant with the LR2012 board, run the following command:
+
+.. code-block:: console
+
+   west build -p -b nrf54l15dk/nrf54l15/cpuapp samples/sid_end_device -- -DSHIELD="simple_arduino_adapter;semtech_lr2012rf1xds1" -DOVERLAY_CONFIG="overlay-dut.conf"
+
+Current limitations:
+
+* The LR20xx patch RAM is not loaded.
+* Radio random number generation, RX duty cycle, and continuous wave transmission are not implemented.
+  Continuous wave transmission is used for RF and regulatory testing.
+
+Pinout
+------
+
+Connect the radio board to the nRF54L15 DK as follows.
+
++------------------+-----------------------+-----------------------+-------------+
+| Function         | LR2021MB1xxS pin      | LR2012RF1XDS1 pin     | nRF54L15 DK |
++==================+=======================+=======================+=============+
+| NRESET           | A0                    | A0                    | P2.8        |
++------------------+-----------------------+-----------------------+-------------+
+| BUSY             | D3                    | D3                    | P2.6        |
++------------------+-----------------------+-----------------------+-------------+
+| IRQ              | D5 (DIO9)             | A1 (DIO8)             | P1.11       |
++------------------+-----------------------+-----------------------+-------------+
+| SPI NSS          | D7                    | D7                    | P0.0        |
++------------------+-----------------------+-----------------------+-------------+
+| SPI MOSI         | D11                   | D11                   | P0.1        |
++------------------+-----------------------+-----------------------+-------------+
+| SPI MISO         | D12                   | D12                   | P0.2        |
++------------------+-----------------------+-----------------------+-------------+
+| SPI SCK          | D13                   | D13                   | P0.3        |
++------------------+-----------------------+-----------------------+-------------+
 
 .. _setting_up_sidewalk_gateway:
 

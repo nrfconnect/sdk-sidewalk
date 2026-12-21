@@ -38,6 +38,7 @@ The following table summarizes the supported variants, development kits, and bui
      - * External flash (included in the DK) on :doc:`nRF52840 DK <zephyr:boards/nordic/nrf52840dk/doc/index>` and nRF54L10 emulated on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>`
        * `Semtech SX1262MB2CAS`_ or LR1110MB1xxS (LoRa/FSK only)
        * :ref:`nRF Sidewalk EB <nrf_sidewalk_eb>` on :doc:`nRF54LM20 DK <zephyr:boards/nordic/nrf54lm20dk/doc/index>` (LoRa/FSK)
+       * :ref:`Semtech LR2021MB1xxS or LR2012RF1XDS1 <setting_up_hardware_lr20xx>` on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>` (LoRa/FSK, experimental)
      - MCUboot — DFU partition in external flash on :doc:`nRF52840 DK <zephyr:boards/nordic/nrf52840dk/doc/index>` and nRF54L10 emulated on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>`
      - ``overlay-hello.conf``
    * - :ref:`variant_sensor_monitoring`
@@ -59,6 +60,7 @@ The following table summarizes the supported variants, development kits, and bui
      - * External flash (included in the DK) on :doc:`nRF52840 DK <zephyr:boards/nordic/nrf52840dk/doc/index>` and nRF54L10 emulated on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>`
        * `Semtech SX1262MB2CAS`_ or LR1110MB1xxS (LoRa/FSK only)
        * :ref:`nRF Sidewalk EB <nrf_sidewalk_eb>` on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>` and :doc:`nRF54LM20 DK <zephyr:boards/nordic/nrf54lm20dk/doc/index>` (LoRa/FSK)
+       * :ref:`Semtech LR2021MB1xxS or LR2012RF1XDS1 <setting_up_hardware_lr20xx>` on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>` (LoRa/FSK, experimental)
        * :doc:`nRF7002 EB II <zephyr:boards/shields/nrf7002eb2/doc/index>` on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>` and :doc:`nRF54LM20 DK <zephyr:boards/nordic/nrf54lm20dk/doc/index>` (Wi-Fi location)
      - MCUboot — DFU partition in external flash on :doc:`nRF52840 DK <zephyr:boards/nordic/nrf52840dk/doc/index>` and nRF54L10 emulated on :doc:`nRF54L15 DK <zephyr:boards/nordic/nrf54l15dk/doc/index>`
      - ``overlay-dut.conf``

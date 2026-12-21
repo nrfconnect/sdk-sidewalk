@@ -225,12 +225,22 @@ if(NOT CONFIG_SIDEWALK_PAL_ZEPHYR_LIBS_DISABLED AND CONFIG_SIDEWALK)
 			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/lr1110_location/include
 		)
 	endif()
+	if(CONFIG_SIDEWALK_SUBGHZ_RADIO_LR20XX)
+		target_include_directories(sid_pal_common_impl PRIVATE
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/include
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/common
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/lr20xx
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/lr20xx/semtech/inc
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/lr20xx/semtech/alpha
+			${CMAKE_CURRENT_SOURCE_DIR}/../../../semtech/lr20xx/shields
+		)
+	endif()
 	target_link_libraries(sid_pal_common_impl PRIVATE
 		sid_pal_common_ifc
 		sid_error
 		sid_pal_temperature_ifc
 	)
-	if(CONFIG_SIDEWALK_SUBGHZ_RADIO_LR1110)
+	if(CONFIG_SIDEWALK_SUBGHZ_RADIO_LR1110 OR CONFIG_SIDEWALK_SUBGHZ_RADIO_LR20XX)
 		target_link_libraries(sid_pal_common_impl PRIVATE
 			semtech_radio_ifc
 			sid_pal_radio_ifc

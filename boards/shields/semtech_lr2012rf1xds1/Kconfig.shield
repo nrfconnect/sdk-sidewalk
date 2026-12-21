@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Nordic Semiconductor ASA
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+
+config SHIELD_SEMTECH_LR2012RF1XDS1
+	def_bool $(shields_list_contains,semtech_lr2012rf1xds1)
