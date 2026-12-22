@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Nordic Semiconductor ASA
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+
+description: Semtech LR2021 LoRa Plus transceiver (sub-GHz and 2.4 GHz).
+
+compatible: "semtech,lr2021"
+
+include: semtech,lr20xx-common.yaml

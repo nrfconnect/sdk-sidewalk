@@ -19,6 +19,9 @@ The following list covers add-on-specific changes.
 * Added:
 
   * The ``CONFIG_SIDEWALK_SPI_BUS_IDLE_SUSPEND_DELAY_MS`` Kconfig option, which sets how long the radio SPI bus stays active after the last transfer before it is suspended (10 ms by default).
+  * Experimental support for the Semtech LR2021 and LR2012 (LR20xx family) sub-GHz radios, for LoRa and FSK.
+    Use the ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2021`` or ``CONFIG_SIDEWALK_SUBGHZ_RADIO_LR2012`` Kconfig option, selected automatically by the ``semtech_lr2021mb1xxs`` and ``semtech_lr2012rf1xds1`` shields.
+    See :ref:`setting_up_hardware_lr20xx`.
 
 * Updated:
 

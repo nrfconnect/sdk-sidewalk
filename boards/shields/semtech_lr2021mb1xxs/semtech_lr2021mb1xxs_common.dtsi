@@ -1,0 +1,34 @@
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+/ {
+	chosen {
+		zephyr,lora-transceiver = &lora_semtech_lr2021mb1xxs;
+	};
+	aliases {
+		lora-transceiver = &lora_semtech_lr2021mb1xxs;
+	};
+};
+
+&arduino_spi {
+	status = "okay";
+
+	cs-gpios = <&arduino_header 13 GPIO_ACTIVE_LOW>;           /* D7 */
+
+	lora_semtech_lr2021mb1xxs: lora@0 {
+		compatible = "semtech,lr2021";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(8)>;
+
+		reset-gpios = <&arduino_header 0 GPIO_ACTIVE_LOW>;  /* A0 */
+		busy-gpios = <&arduino_header 9 GPIO_ACTIVE_HIGH>;  /* D3 */
+		event-gpios = <&arduino_header 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>; /* D5 */
+		antena-gpios = <&arduino_header 3 GPIO_ACTIVE_HIGH>; /* A3 */
+
+		/* XTAL variant of the board */
+		tcxo-wakeup-time = <0>;
+	};
+};

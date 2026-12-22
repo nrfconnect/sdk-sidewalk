@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Nordic Semiconductor ASA
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+
+description: |
+  Semtech LR2012 LoRa Plus transceiver (sub-GHz only, pin and command
+  compatible with the LR2021).
+
+compatible: "semtech,lr2012"
+
+include: semtech,lr20xx-common.yaml
